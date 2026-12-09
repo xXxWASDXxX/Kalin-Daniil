@@ -1,0 +1,139 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace kt
+{
+    class Student
+    {
+        private double avgScore;
+        protected string name;
+        protected int course;
+        internal int StudentId;
+
+        public Student(int id, string name, int course, double score)
+        {
+            this.StudentId = id;
+            this.name = name;
+            this.course = course;
+            SetScore(score);
+        }
+
+        public void ShowInfo()
+        {
+            Console.WriteLine($"ID: {StudentId} | {name}, {course} курс, балл: {avgScore} ({GetStatus()})");
+        }
+
+        public void SetScore(double newScore)
+        {
+            if (CheckScore(newScore))
+            {
+                avgScore = newScore;
+            }
+            else
+            {
+                Console.WriteLine("Ошибка: балл должен быть от 0 до 5");
+            }
+        }
+
+        private bool CheckScore(double score)
+        {
+            return score >= 0 && score <= 5;
+        }
+
+        protected string GetStatus()
+        {
+            if (avgScore >= 4.5) return "Отличник";
+            if (avgScore >= 3.5) return "Хорошист";
+            return "Троечник";
+        }
+
+        internal void NextCourse()
+        {
+            course++;
+        }
+    }
+
+    class AdvancedStudent : Student
+    {
+        public string Subject { get; set; }
+
+        public AdvancedStudent(int id, string name, int course, double score, string subject)
+            : base(id, name, course, score)
+        {
+            Subject = subject;
+        }
+
+        public void CheckGrant()
+        {
+            string status = GetStatus();
+            if (status == "Отличник")
+            {
+                Console.WriteLine($"Студент {name} ({course} курс) получает повышенную стипендию! Предмет: {Subject}");
+            }
+            else
+            {
+                Console.WriteLine($"Студент {name} учится на {course} курсе, стипендия обычная. Предмет: {Subject}");
+            }
+        }
+    }
+
+    class StudentManager
+    {
+        private List<Student> list = new List<Student>();
+
+        public void Add(Student st)
+        {
+            list.Add(st);
+        }
+
+        public void PromoteStudent(int id)
+        {
+            foreach (var st in list)
+            {
+                if (st.StudentId == id)
+                {
+                    st.NextCourse();
+                    Console.WriteLine($"Студент с ID {st.StudentId} переведен на следующий курс.");
+                    return;
+                }
+            }
+            Console.WriteLine("Студент не найден.");
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Student st1 = new Student(101, "Арсений", 2, 4.2);
+            AdvancedStudent st2 = new AdvancedStudent(102, "Матвей", 2, 4.9, "Основы Linux");
+            AdvancedStudent st3 = new AdvancedStudent(103, "Никита", 2, 4.4, "ООП на C#");
+
+            st1.ShowInfo();
+            st1.SetScore(4.7);
+            st1.ShowInfo();
+
+            Console.WriteLine();
+            st2.ShowInfo();
+            st2.CheckGrant();
+
+            Console.WriteLine();
+            st3.ShowInfo();
+            st3.CheckGrant();
+
+            Console.WriteLine();
+            StudentManager manager = new StudentManager();
+            manager.Add(st1);
+            manager.Add(st2);
+            manager.Add(st3);
+            manager.PromoteStudent(101);
+            st1.ShowInfo();
+
+            Console.ReadKey();
+        }
+    }
+}
+
