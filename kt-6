@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace kt-6
+namespace kt_6
 {
     public interface INotifier
     {
