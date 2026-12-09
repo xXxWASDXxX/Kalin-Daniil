@@ -1,0 +1,259 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace kt-7
+{
+    struct Point
+    {
+        public double X;
+        public double Y;
+
+        public Point(double x, double y)
+        {
+            X = x;
+            Y = y;
+        }
+
+        public double DistanceTo(Point other)
+        {
+            return Math.Sqrt(Math.Pow(other.X - X, 2) + Math.Pow(other.Y - Y, 2));
+        }
+    }
+
+    struct Rectangle
+    {
+        public double Width;
+        public double Height;
+
+        public Rectangle(double w, double h)
+        {
+            Width = w;
+            Height = h;
+        }
+
+        public double GetArea() => Width * Height;
+        public double GetPerimeter() => 2 * (Width + Height);
+    }
+
+    struct Book
+    {
+        public string Title;
+        public string Author;
+        public int Year;
+
+        public Book(string title, string author, int year)
+        {
+            Title = title;
+            Author = author;
+            Year = year;
+        }
+
+        public void PrintInfo()
+        {
+            Console.WriteLine($"{Title} — {Author} ({Year})");
+        }
+    }
+
+    struct ComplexNumber
+    {
+        public double Real;
+        public double Imag;
+
+        public ComplexNumber(double real, double imag)
+        {
+            Real = real;
+            Imag = imag;
+        }
+
+        public ComplexNumber Add(ComplexNumber b) => new ComplexNumber(Real + b.Real, Imag + b.Imag);
+        public ComplexNumber Sub(ComplexNumber b) => new ComplexNumber(Real - b.Real, Imag - b.Imag);
+        public ComplexNumber Mul(ComplexNumber b) => new ComplexNumber(Real * b.Real - Imag * b.Imag, Real * b.Imag + Imag * b.Real);
+
+        public override string ToString() => $"{Real} + {Imag}i";
+    }
+
+    struct Color
+    {
+        public byte R;
+        public byte G;
+        public byte B;
+
+        public Color(byte r, byte g, byte b)
+        {
+            R = r;
+            G = g;
+            B = b;
+        }
+
+        public string ToHex() => $"#{R:X2}{G:X2}{B:X2}";
+    }
+
+    struct SimpleDate
+    {
+        public int Day;
+        public int Month;
+        public int Year;
+
+        public SimpleDate(int day, int month, int year)
+        {
+            Day = day;
+            Month = month;
+            Year = year;
+        }
+
+        public bool IsLeapYear() => (Year % 4 == 0 && Year % 100 != 0) || (Year % 400 == 0);
+    }
+
+    struct Vector2D
+    {
+        public double X;
+        public double Y;
+
+        public Vector2D(double x, double y)
+        {
+            X = x;
+            Y = y;
+        }
+
+        public double Length() => Math.Sqrt(X * X + Y * Y);
+
+        public Vector2D Normalize()
+        {
+            double len = Length();
+            return len == 0 ? new Vector2D(0, 0) : new Vector2D(X / len, Y / len);
+        }
+
+        public double Dot(Vector2D other) => X * other.X + Y * other.Y;
+    }
+
+    struct Money
+    {
+        public int Rubles;
+        public int Kopecks;
+
+        public Money(int rubles, int kopecks)
+        {
+            int total = rubles * 100 + kopecks;
+            Rubles = total / 100;
+            Kopecks = total % 100;
+        }
+
+        public Money Add(Money other) => new Money(Rubles + other.Rubles, Kopecks + other.Kopecks);
+        public Money Sub(Money other) => new Money(Rubles - other.Rubles, Kopecks - other.Kopecks);
+        public int CompareTo(Money other) => (Rubles * 100 + Kopecks).CompareTo(other.Rubles * 100 + other.Kopecks);
+
+        public override string ToString() => $"{Rubles} руб. {Kopecks} коп.";
+    }
+
+    struct Triangle
+    {
+        public Point A;
+        public Point B;
+        public Point C;
+
+        public Triangle(Point a, Point b, Point c)
+        {
+            A = a;
+            B = b;
+            C = c;
+        }
+
+        public double GetSideAB() => A.DistanceTo(B);
+        public double GetSideBC() => B.DistanceTo(C);
+        public double GetSideCA() => C.DistanceTo(A);
+
+        public double GetPerimeter() => GetSideAB() + GetSideBC() + GetSideCA();
+
+        public double GetArea()
+        {
+            double p = GetPerimeter() / 2;
+            return Math.Sqrt(p * (p - GetSideAB()) * (p - GetSideBC()) * (p - GetSideCA()));
+        }
+    }
+
+    struct Point3D
+    {
+        public double X;
+        public double Y;
+        public double Z;
+
+        public Point3D(double x, double y, double z)
+        {
+            X = x;
+            Y = y;
+            Z = z;
+        }
+
+        public double DistanceTo(Point3D other)
+        {
+            return Math.Sqrt(Math.Pow(other.X - X, 2) + Math.Pow(other.Y - Y, 2) + Math.Pow(other.Z - Z, 2));
+        }
+    }
+
+    struct ChessPiece
+    {
+        public string Name;
+        public string Position;
+
+        public ChessPiece(string name, string position)
+        {
+            Name = name;
+            Position = position;
+        }
+
+        public void Move(string newPosition)
+        {
+            Position = newPosition;
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Point p1 = new Point(1, 2);
+            Point p2 = new Point(4, 6);
+            Console.WriteLine($"Точки: ({p1.X};{p1.Y}) и ({p2.X};{p2.Y}), расстояние: {p1.DistanceTo(p2)}");
+
+            Rectangle rect = new Rectangle(6, 8);
+            Console.WriteLine($"Прямоугольник: S={rect.GetArea()}, P={rect.GetPerimeter()}");
+
+            Book book = new Book("Высшая математика", "Сергей", 2023);
+            book.PrintInfo();
+
+            ComplexNumber c1 = new ComplexNumber(3, 2);
+            ComplexNumber c2 = new ComplexNumber(1, 5);
+            Console.WriteLine($"Комплексные: + ({c1.Add(c2)}), - ({c1.Sub(c2)}), * ({c1.Mul(c2)})");
+
+            Color color = new Color(30, 144, 255);
+            Console.WriteLine($"Цвет: {color.ToHex()}");
+
+            SimpleDate date = new SimpleDate(10, 11, 2025);
+            Console.WriteLine($"Год {date.Year} високосный: {date.IsLeapYear()}");
+
+            Vector2D v1 = new Vector2D(6, 8);
+            Vector2D v2 = new Vector2D(2, 3);
+            Console.WriteLine($"Вектор: длина={v1.Length()}, скаляр={v1.Dot(v2)}");
+
+            Money m1 = new Money(25, 40);
+            Money m2 = new Money(12, 70);
+            Console.WriteLine($"Деньги: сумма={m1.Add(m2)}, сравнение={m1.CompareTo(m2)}");
+
+            Triangle tr = new Triangle(new Point(0, 0), new Point(6, 0), new Point(0, 8));
+            Console.WriteLine($"Треугольник: P={tr.GetPerimeter()}, S={tr.GetArea()}");
+
+            Point3D p3d1 = new Point3D(0, 0, 0);
+            Point3D p3d2 = new Point3D(2, 3, 6);
+            Console.WriteLine($"3D расстояние: {p3d1.DistanceTo(p3d2)}");
+
+            ChessPiece piece = new ChessPiece("Слон", "C1");
+            piece.Move("F4");
+            Console.WriteLine($"{piece.Name} теперь на {piece.Position}");
+
+            Console.ReadKey();
+        }
+    }
+}
