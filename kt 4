@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace kt-4
+namespace kt_4
 {
     class Movie
     {
