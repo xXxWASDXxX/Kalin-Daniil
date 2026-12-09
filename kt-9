@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace kt_9
+{
+    internal class Program
+    {
+        static unsafe void Main(string[] args)
+        {
+            int[] numbers = { 1, 2, 3, 4, 5 };
+
+            Console.Write("До: ");
+            for (int i = 0; i < numbers.Length; i++)
+            {
+                Console.Write(numbers[i] + " ");
+            }
+            Console.WriteLine();
+
+            fixed (int* p = numbers)
+            {
+                for (int i = 0; i < numbers.Length; i++)
+                {
+                    *(p + i) += 10;
+                }
+            }
+
+            Console.Write("После: ");
+            for (int i = 0; i < numbers.Length; i++)
+            {
+                Console.Write(numbers[i] + " ");
+            }
+            Console.WriteLine("\n");
+
+            int x = 50;
+            int* pX = &x;
+            int** pp = &pX;
+
+            Console.WriteLine($"Адрес x: {(ulong)&x}");
+            Console.WriteLine($"Адрес p: {(ulong)&pX}");
+            Console.WriteLine($"Значение x до: {x}");
+
+            **pp = 999;
+
+            Console.WriteLine($"Значение x после изменения через **pp: {x}");
+
+            Console.ReadKey();
+        }
+    }
+}
