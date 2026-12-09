@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace kt_8
+{
+    class Box<T>
+    {
+        private T value;
+
+        public void Put(T item)
+        {
+            value = item;
+        }
+
+        public T Get()
+        {
+            return value;
+        }
+    }
+
+    class Utils
+    {
+        public static void Swap<T>(ref T a, ref T b)
+        {
+            T temp = a;
+            a = b;
+            b = temp;
+        }
+    }
+
+    class Pair<T1, T2>
+    {
+        public T1 First;
+        public T2 Second;
+
+        public Pair(T1 first, T2 second)
+        {
+            First = first;
+            Second = second;
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Box<int> intBox = new Box<int>();
+            intBox.Put(42);
+            Console.WriteLine($"Число в коробке: {intBox.Get()}");
+
+            Box<string> strBox = new Box<string>();
+            strBox.Put("Hello");
+            Console.WriteLine($"Строка в коробке: {strBox.Get()}");
+
+            int x = 5, y = 10;
+            Utils.Swap(ref x, ref y);
+            Console.WriteLine($"Числа после Swap: {x}, {y}");
+
+            string s1 = "Hello", s2 = "World";
+            Utils.Swap(ref s1, ref s2);
+            Console.WriteLine($"Строки после Swap: {s1}, {s2}");
+
+            Pair<int, string> pair = new Pair<int, string>(5, "Hello");
+            Console.WriteLine($"Первое значение: {pair.First}, Второе значение: {pair.Second}");
+
+            Console.ReadKey();
+        }
+    }
+}
+
