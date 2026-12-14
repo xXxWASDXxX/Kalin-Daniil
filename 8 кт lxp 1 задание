@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace kt_8LXP
+{
+    public class Book
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Author { get; set; }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.OutputEncoding = Encoding.UTF8;
+
+            var books = new List<Book>
+            {
+                new Book { Id = 1, Title = "1984", Author = "George Orwell" },
+                new Book { Id = 2, Title = "Dune", Author = "Frank Herbert" },
+                new Book { Id = 3, Title = "The Witcher", Author = "Andrzej Sapkowski" }
+            };
+
+            var issuedBooks = new Dictionary<int, string>
+            {
+                { 1, "Alex" },
+                { 3, "Maria" }
+            };
+
+            var readers = new HashSet<string>(issuedBooks.Values);
+            readers.Add("John");
+
+            Console.WriteLine("Каталог книг:");
+            foreach (var b in books)
+                Console.WriteLine($"ID {b.Id}: {b.Title} - {b.Author}");
+
+            Console.WriteLine("\nВыданные книги:");
+            foreach (var pair in issuedBooks)
+                Console.WriteLine($"ID книги {pair.Key} -> читатель: {pair.Value}");
+
+            Console.WriteLine("\nУникальные читатели:");
+            foreach (var r in readers)
+                Console.WriteLine(r);
+        }
+    }
+}
